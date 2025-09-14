@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Gradient</title>
+    <style>
+        html {
+            font-size: 62.5%; /* ✅ 1rem = 10px */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: linear-gradient(to right, #565445, #456556);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem; /* base text ~16px */
+        }
+
+        .section1 {
+            width: 90%;
+            max-width: 70rem;   /* ~700px */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .div1 {
+            width: 100%;
+        }
+
+        .div2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;            /* ~20px */
+            flex-wrap: wrap;      /* ✅ wrap on small screens */
+            margin-bottom: 2rem;  /* ~20px */
+        }
+
+        .btn1, .btn2 {
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 1.2rem 2.4rem; /* ~12px 24px */
+            font-size: 1.8rem;      /* ~18px */
+            border: none;
+            border-radius: 0.8rem;  /* ~8px */
+            cursor: pointer;
+            min-width: 12rem;       /* ~120px */
+        }
+
+        .div3 {
+            text-align: center;
+            font-size: 2rem;  /* ~20px */
+            color: white;
+        }
+
+        p.copyCode {
+            max-width: 100%;
+            margin: 1.5rem auto 0;   /* ~15px */
+            padding: 1.5rem;         /* ~15px */
+            border-left: 0.3rem solid white;  /* ~3px */
+            border-right: 0.3rem solid white;
+            border-radius: 1.5rem;   /* ~15px */
+            box-shadow: 0px 0.4rem 1rem rgba(0,0,0,0.5); /* ~0px 4px 10px */
+            word-break: break-word;
+            color: white;
+            font-size: 1.4rem; /* ~14px */
+        }
+
+        /* ✅ Mobile adjustments */
+        @media (max-width: 50rem) { /* ~500px */
+            .btn1, .btn2 {
+                font-size: 1.6rem;       /* ~16px */
+                padding: 1rem 1.6rem;    /* ~10px 16px */
+                width: 100%;             /* full width on mobile */
+            }
+            .div3 h2 {
+                font-size: 1.8rem; /* ~18px */
+            }
+            p.copyCode {
+                font-size: 1.4rem; /* ~14px */
+            }
+        }
+    </style>
+</head>
+<body>
+<section class="section1"> 
+    <div class="div1">
+        <div class="div2">
+            <button class="btn1">#2ac7c7</button>
+            <button class="btn2">#eba141</button>
+        </div>
+        <div class="div3">
+            <h2>Welcome to Linear Gradient</h2>
+            <p class="copyCode"> background-image: linear-gradient(to right, #2ac7c7, #eba141  );</p>
+        </div>
+    </div>
+    <script>
+        let myButton1 = document.querySelector('.btn1')
+        let myButton2 = document.querySelector('.btn2')
+        let DivCode = document.querySelector('.copyCode')
+        let rgb1 = "#2ac7c7";
+        let rgb2= "#eba141"
+
+        const currHex = ()=>{
+            let hexCode = "0123456789abcdef";
+            let colour = "#"
+            for(let i =0; i<6; i++){
+                // let hexCode = "0123456789abcdef";
+                colour = colour+hexCode[Math.floor(Math.random()*16)]
+                }
+            return colour
+        }
+
+        
+
+        const toHandelEvent1= ()=>{
+            // let rgb2 = "#fff"
+            rgb1 = currHex();
+            console.log(rgb1)
+            myButton1.innerHTML=rgb1
+            document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2}`;
+            DivCode.innerHTML = `background-image: linear-gradient(to right, ${rgb1},  ${rgb2})`        
+           
+        }
+
+        const toHandelEvent2= ()=>{
+            rgb2 = currHex();
+            console.log(rgb2)
+            myButton2.innerHTML=rgb2
+            document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2}`;
+            DivCode.innerHTML = `background-image: linear-gradient(to right, ${rgb1},  ${rgb2})`            
+            // DivCode.innerHTML = `background-image: linear-gradient(to right, ${rgb}, ${rgb2})`
+        }
+
+        // console.log(myButton1)
+
+        myButton1.addEventListener('click', toHandelEvent1)
+        myButton2.addEventListener('click', toHandelEvent2)
+
+        DivCode.addEventListener('click',()=>{
+            navigator.clipboard.writeText(DivCode.innerHTML)
+            alert(`the text is copied ${DivCode.innerHTML} `)
+
+        })
+
+    </script>
+</section>
+</body>
+</html>
